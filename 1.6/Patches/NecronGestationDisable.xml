@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- DELIBERATE BEHAVIOR EXCEPTION (beyond text-only): players must not be able to
+       manufacture Necrons. In 40k lore the Necrons are an ancient dynastic race, not
+       constructs a colony could gestate. Worker mechs are reframed as Mechanicus
+       servitors (see Servitor*.xml) and stay fully craftable; every combat mech that
+       spawns as a Necron unit is detached from the mech gestator benches here.
+
+       Biotech links gestation recipes to benches via the bench ThingDef's <recipes>
+       list; the Odyssey Cyclops and the VGE mechs use <recipeUsers> on the RecipeDef
+       instead. The RecipeDefs themselves are kept (save-safe); they just can no
+       longer be started at any bench. HideRecipeResearchPrerequisites.xml blanks
+       their researchPrerequisite so the dead recipes do not show in the research
+       tree either.
+
+       NecronGestationToggle.xml (runs after this file, XML Extensions soft
+       dependency) can restore vanilla gestation for players who opt in. Without
+       XML Extensions the lock is always active. -->
+
+  <!-- MechGestator (light bench): Militor is the only Necron unit on it;
+       the worker servitors stay. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="MechGestator"]/recipes/li[. = "Militor"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="MechGestator"]/recipes/li[. = "Militor"]</xpath>
+    </match>
+  </Operation>
+
+  <!-- LargeMechGestator (medium/heavy/superheavy bench): all Necron units.
+       Tunneler is deliberately kept - it is the craftable excavator servitor. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="LargeMechGestator"]/recipes/li[. = "Scyther" or . = "Lancer" or . = "Pikeman" or . = "Scorcher" or . = "Tesseron" or . = "Legionary" or . = "CentipedeBlaster" or . = "CentipedeGunner" or . = "CentipedeBurner" or . = "Diabolus" or . = "Warqueen" or . = "Centurion"]</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[defName="LargeMechGestator"]/recipes/li[. = "Scyther" or . = "Lancer" or . = "Pikeman" or . = "Scorcher" or . = "Tesseron" or . = "Legionary" or . = "CentipedeBlaster" or . = "CentipedeGunner" or . = "CentipedeBurner" or . = "Diabolus" or . = "Warqueen" or . = "Centurion"]</xpath>
+    </match>
+  </Operation>
+
+  <!-- Cyclops (Odyssey) attaches via recipeUsers on the RecipeDef instead. -->
+  <Operation Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Odyssey">
+    <xpath>Defs/RecipeDef[defName="Cyclops"]/recipeUsers/li[. = "LargeMechGestator"]</xpath>
+  </Operation>
+
+  <!-- VGE Hunter and Astropede (Vanilla Gravship Expanded) also use recipeUsers. -->
+  <Operation Class="PatchOperationRemove" MayRequire="vanillaexpanded.gravship">
+    <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/recipeUsers/li[. = "LargeMechGestator"]</xpath>
+  </Operation>
+
+  <Operation Class="PatchOperationRemove" MayRequire="vanillaexpanded.gravship">
+    <xpath>Defs/RecipeDef[defName="VGE_AstropedeRecipe"]/recipeUsers/li[. = "LargeMechGestator"]</xpath>
+  </Operation>
+</Patch>

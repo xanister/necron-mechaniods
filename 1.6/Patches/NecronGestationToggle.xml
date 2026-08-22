@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Optional opt-OUT of the Necron gestation lock (XML Extensions soft dependency).
+       NecronGestationDisable.xml always detaches Necron combat mechs from the mech
+       gestator benches. This file runs AFTER it (alphabetical order within this mod)
+       and, when the user turns "Allow gestating Necron combat units" ON in Mod
+       Options, restores vanilla gestation: the recipes are re-attached to their
+       benches and their vanilla research prerequisites (blanked by
+       HideRecipeResearchPrerequisites.xml) are restored.
+
+       Failure modes considered:
+       - XML Extensions absent: skipped via MayRequire, the lock stays (default).
+       - Setting off (default): OptionalPatch has no false-branch here, the lock stays.
+       - Every restore step is wrapped in a conditional guarded against the target
+         already being present, so nothing fails or duplicates if another mod has
+         re-wired these recipes. -->
+
+  <Operation Class="XmlExtensions.OptionalPatch" MayRequire="imranfish.xmlextensions">
+    <modId>inkpack.NecronMechanoids</modId>
+    <key>inkpack-necron-gestation</key>
+    <defaultValue>false</defaultValue>
+    <caseTrue>
+      <Operation Class="PatchOperationSequence">
+        <operations>
+          <!-- Re-attach Militor to the light bench. -->
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="MechGestator"]/recipes[not(li[. = "Militor"])]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/ThingDef[defName="MechGestator"]/recipes[not(li[. = "Militor"])]</xpath>
+              <value>
+                <li>Militor</li>
+              </value>
+            </match>
+          </li>
+          <!-- Re-attach the combat mechs to the large bench. -->
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="LargeMechGestator"]/recipes[not(li[. = "Scyther"])]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/ThingDef[defName="LargeMechGestator"]/recipes[not(li[. = "Scyther"])]</xpath>
+              <value>
+                <li>Scyther</li>
+                <li>Lancer</li>
+                <li>Pikeman</li>
+                <li>Scorcher</li>
+                <li>Tesseron</li>
+                <li>Legionary</li>
+                <li>CentipedeBlaster</li>
+                <li>CentipedeGunner</li>
+                <li>CentipedeBurner</li>
+                <li>Diabolus</li>
+                <li>Warqueen</li>
+                <li>Centurion</li>
+              </value>
+            </match>
+          </li>
+          <!-- Cyclops (Odyssey) and the VGE mechs attach via recipeUsers instead. -->
+          <li Class="PatchOperationConditional" MayRequire="Ludeon.RimWorld.Odyssey">
+            <xpath>Defs/RecipeDef[defName="Cyclops"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/RecipeDef[defName="Cyclops"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+              <value>
+                <li>LargeMechGestator</li>
+              </value>
+            </match>
+          </li>
+          <li Class="PatchOperationConditional" MayRequire="vanillaexpanded.gravship">
+            <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+              <value>
+                <li>LargeMechGestator</li>
+              </value>
+            </match>
+          </li>
+          <li Class="PatchOperationConditional" MayRequire="vanillaexpanded.gravship">
+            <xpath>Defs/RecipeDef[defName="VGE_AstropedeRecipe"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+            <match Class="PatchOperationAdd">
+              <xpath>Defs/RecipeDef[defName="VGE_AstropedeRecipe"]/recipeUsers[not(li[. = "LargeMechGestator"])]</xpath>
+              <value>
+                <li>LargeMechGestator</li>
+              </value>
+            </match>
+          </li>
+          <!-- Drop the blank researchPrerequisite overrides added by
+               HideRecipeResearchPrerequisites.xml so vanilla research gating returns. -->
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/RecipeDef[defName="Militor" or defName="Scyther" or defName="Lancer" or defName="Pikeman" or defName="Legionary" or defName="Tesseron" or defName="Scorcher" or defName="CentipedeBlaster" or defName="CentipedeGunner" or defName="CentipedeBurner" or defName="Centurion" or defName="Diabolus" or defName="Warqueen" or defName="Cyclops" or defName="VGE_HunterRecipe" or defName="VGE_AstropedeRecipe"]/researchPrerequisite[not(node())]</xpath>
+            <match Class="PatchOperationRemove">
+              <xpath>Defs/RecipeDef[defName="Militor" or defName="Scyther" or defName="Lancer" or defName="Pikeman" or defName="Legionary" or defName="Tesseron" or defName="Scorcher" or defName="CentipedeBlaster" or defName="CentipedeGunner" or defName="CentipedeBurner" or defName="Centurion" or defName="Diabolus" or defName="Warqueen" or defName="Cyclops" or defName="VGE_HunterRecipe" or defName="VGE_AstropedeRecipe"]/researchPrerequisite[not(node())]</xpath>
+            </match>
+          </li>
+        </operations>
+      </Operation>
+    </caseTrue>
+  </Operation>
+</Patch>

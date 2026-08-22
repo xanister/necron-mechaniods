@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Optional recolor toggle (XML Extensions soft dependency).
+       NecronColors.xml always adds the Necron tints (when the 40k texture pack is
+       absent). This file runs AFTER it (alphabetical order within this mod) and
+       REMOVES those tints again when the user has turned the
+       "Apply Necron recolors" setting off in Mod Options.
+
+       Failure modes considered:
+       - XML Extensions absent: the ops below are skipped via MayRequire, tints stay (default look).
+       - Setting on (default): OptionalPatch takes the (empty) true-branch, tints stay.
+       - 40k texture pack loaded locally: NecronColors.xml never added tints, and the same
+         FindMod gate here skips the removals, so nothing fails. -->
+
+  <Operation Class="PatchOperationFindMod" MayRequire="imranfish.xmlextensions">
+    <mods>
+      <li>Inkpack 40k Texture Replacement Patch</li>
+    </mods>
+    <nomatch Class="XmlExtensions.OptionalPatch">
+      <modId>inkpack.NecronMechanoids</modId>
+      <key>inkpack-necron-recolors</key>
+      <defaultValue>true</defaultValue>
+      <caseFalse>
+        <Operation Class="PatchOperationSequence">
+          <operations>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <!-- Mech_CentipedeBlaster: colors live in the lifeStages override NecronColors.xml adds -->
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBlaster"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBlaster"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Termite_Breach"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Odyssey">
+              <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Odyssey">
+              <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeGunner"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeGunner"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBurner"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBurner"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Scorcher"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="Mech_Scorcher"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Odyssey">
+              <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/lifeStages/li[1]/bodyGraphicData/color</xpath>
+            </li>
+            <li Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Odyssey">
+              <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+            <li MayRequire="vanillaexpanded.gravship" Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[@MayRequire="Ludeon.Rimworld.Biotech"]/bodyGraphicData/color</xpath>
+            </li>
+            <li MayRequire="vanillaexpanded.gravship" Class="PatchOperationRemove">
+              <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+            </li>
+          </operations>
+        </Operation>
+      </caseFalse>
+    </nomatch>
+  </Operation>
+
+  <!-- VGE_Hunter tints are applied unconditionally by NecronColors.xml (no texture-pack
+       replacement exists for it), so their removal is gated only on the setting. -->
+  <Operation Class="XmlExtensions.OptionalPatch" MayRequire="imranfish.xmlextensions,vanillaexpanded.gravship">
+    <modId>inkpack.NecronMechanoids</modId>
+    <key>inkpack-necron-recolors</key>
+    <defaultValue>true</defaultValue>
+    <caseFalse>
+      <Operation Class="PatchOperationSequence">
+        <operations>
+          <li Class="PatchOperationRemove">
+            <xpath>Defs/PawnKindDef[defName="VGE_Hunter"]/lifeStages/li[@MayRequire="Ludeon.Rimworld.Biotech"]/bodyGraphicData/color</xpath>
+          </li>
+          <li Class="PatchOperationRemove">
+            <xpath>Defs/PawnKindDef[defName="VGE_Hunter"]/lifeStages/li[2]/bodyGraphicData/color</xpath>
+          </li>
+        </operations>
+      </Operation>
+    </caseFalse>
+  </Operation>
+
+</Patch>

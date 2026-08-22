@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Mod Options menu (only when XML Extensions is loaded; harmlessly skipped otherwise).
+       Controls NecronColorsToggle.xml and NecronGestationToggle.xml. -->
+  <XmlExtensions.SettingsMenuDef MayRequire="imranfish.xmlextensions">
+    <defName>InkpackNecronMechanoidsSettings</defName>
+    <modId>inkpack.NecronMechanoids</modId>
+    <label>NecronMechanoids Replacement Patch</label>
+    <settings>
+      <li Class="XmlExtensions.Setting.Checkbox">
+        <label>Apply Necron recolors (restart required)</label>
+        <key>inkpack-necron-recolors</key>
+        <defaultValue>True</defaultValue>
+        <tooltip>Tint mechanoids with Necron colors. Disable to keep vanilla mech colors while still using the Necron text conversion. Patches apply at game load, so changing this requires a restart.</tooltip>
+      </li>
+      <li Class="XmlExtensions.Setting.Checkbox">
+        <label>Allow gestating Necron combat units (restart required)</label>
+        <key>inkpack-necron-gestation</key>
+        <defaultValue>False</defaultValue>
+        <tooltip>By default, combat mechanoids that appear as Necron units cannot be gestated - the Necrons are an ancient race, not something a colony can build. Worker servitors remain craftable. Enable this to restore the vanilla gestation recipes with their vanilla research requirements. Patches apply at game load, so changing this requires a restart.</tooltip>
+      </li>
+    </settings>
+  </XmlExtensions.SettingsMenuDef>
+</Defs>

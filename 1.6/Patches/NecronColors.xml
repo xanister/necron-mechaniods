@@ -3,231 +3,309 @@
   <!-- ====================================================== -->
   <!-- COLOR PATCHES - NECRON COLORS                         -->
   <!-- ====================================================== -->
+  <!-- These tints recolor the vanilla mech textures toward Necron green.
+       When the "Inkpack 40k Texture Replacement Patch" is loaded, those mechs get
+       dedicated pre-colored 40k textures (NecronTextures.xml) and must NOT be tinted,
+       so the whole block below is gated to only run when that mod is absent.
+       (The texture pack loads BEFORE this mod, so it cannot remove these colors itself.) -->
 
-  <!-- Mech_Scyther (Flayed One) - Dark metallic green with bronze tint -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Inkpack 40k Texture Replacement Patch</li>
+    </mods>
+    <nomatch Class="PatchOperationSequence">
+      <operations>
 
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Lancer (Deathmark) - Dark teal-green (sniper variant) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Pikeman (Immortal) - Bronze/gold metallic (elite infantry) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_CentipedeBlaster (Heavy Destroyer) - Dark gunmetal with green energy -->
-  <!-- First, override the inherited lifeStages to add our own -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBlaster"]</xpath>
-    <value>
-      <lifeStages Inherit="False">
-        <li MayRequire="Ludeon.RimWorld.Biotech">
-          <bodyGraphicData>
-            <texPath>Things/Pawn/Mechanoid/CentipedeClean</texPath>
-            <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Mech_Centipede</maskPath>
-            <shaderType>CutoutWithOverlay</shaderType>
-            <graphicClass>Graphic_Multi</graphicClass>
-            <drawSize>3</drawSize>
-            <shadowData>
-              <volume>(0.6, 0.8, 0.6)</volume>
-            </shadowData>
+        <!-- Mech_Scyther (Canoptek Scarab Swarm) - Dark metallic green with bronze tint -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
             <color>(140, 220, 180)</color>
-          </bodyGraphicData>
+          </value>
         </li>
-        <li>
-          <bodyGraphicData>
-            <texPath>Things/Pawn/Mechanoid/Centipede</texPath>
-            <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Mech_Centipede</maskPath>
-            <shaderType>CutoutWithOverlay</shaderType>
-            <graphicClass>Graphic_Multi</graphicClass>
-            <drawSize>3</drawSize>
-            <shadowData>
-              <volume>(0.6, 0.8, 0.6)</volume>
-            </shadowData>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Scyther"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
             <color>(140, 220, 180)</color>
-          </bodyGraphicData>
+          </value>
         </li>
-      </lifeStages>
-    </value>
+
+        <!-- Mech_Lancer (Necron Warrior) - Dark teal-green (sniper variant) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Lancer"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Pikeman (Deathmark) - Bronze/gold metallic (elite infantry) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Pikeman"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_CentipedeBlaster (Gauss Immortal) - Dark gunmetal with green energy -->
+        <!-- Mech_CentipedeBlaster inherits lifeStages from the abstract MechCentipedeBase,
+             so we add a non-inheriting copy with the tint included. -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBlaster"]</xpath>
+          <value>
+            <lifeStages Inherit="False">
+              <li MayRequire="Ludeon.RimWorld.Biotech">
+                <bodyGraphicData>
+                  <texPath>Things/Pawn/Mechanoid/CentipedeClean</texPath>
+                  <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Mech_Centipede</maskPath>
+                  <shaderType>CutoutWithOverlay</shaderType>
+                  <graphicClass>Graphic_Multi</graphicClass>
+                  <drawSize>3</drawSize>
+                  <shadowData>
+                    <volume>(0.6, 0.8, 0.6)</volume>
+                  </shadowData>
+                  <color>(140, 220, 180)</color>
+                </bodyGraphicData>
+              </li>
+              <li>
+                <bodyGraphicData>
+                  <texPath>Things/Pawn/Mechanoid/Centipede</texPath>
+                  <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Mech_Centipede</maskPath>
+                  <shaderType>CutoutWithOverlay</shaderType>
+                  <graphicClass>Graphic_Multi</graphicClass>
+                  <drawSize>3</drawSize>
+                  <shadowData>
+                    <volume>(0.6, 0.8, 0.6)</volume>
+                  </shadowData>
+                  <color>(140, 220, 180)</color>
+                </bodyGraphicData>
+              </li>
+            </lifeStages>
+          </value>
+        </li>
+
+        <!-- Mech_Diabolus (Lokhust Lord) - Very dark with green glow (boss) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Warqueen (Phaeron) - Dark bronze-green (tunnel hunter) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Apocriton (Overlord) - Regal gold-bronze (commander) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Termite_Breach (Skorpekh Destroyer) - Dark green metallic (support) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Termite_Breach"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Militor (Flayed One) - Multi-legged canoptek construct -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Centurion (Necron Lord) - Dark metallic green -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Cyclops (Triarch Praetorian) - Dark metallic green (Odyssey DLC) -->
+        <li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Odyssey">
+          <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Odyssey">
+          <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Tesseron (Plasmancer) - Dark metallic green (Biotech DLC) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Legionary (Lychguard) - Dark metallic green -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_CentipedeGunner (Tesla Immortal) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_CentipedeGunner"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_CentipedeGunner"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_CentipedeBurner (Lokhust Heavy Destroyer) -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBurner"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBurner"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_Scorcher (Hexmark Destroyer) - Biotech DLC -->
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Scorcher"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="Mech_Scorcher"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- Mech_WarUrchin (Canoptek Spyder) - Odyssey DLC -->
+        <li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Odyssey">
+          <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/lifeStages/li[1]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Odyssey">
+          <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <!-- VGE Astropede (Vanilla Gravship Expanded) -->
+        <li MayRequire="vanillaexpanded.gravship" Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[@MayRequire="Ludeon.Rimworld.Biotech"]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+        <li MayRequire="vanillaexpanded.gravship" Class="PatchOperationAdd">
+          <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[2]/bodyGraphicData</xpath>
+          <value>
+            <color>(140, 220, 180)</color>
+          </value>
+        </li>
+
+      </operations>
+    </nomatch>
   </Operation>
 
-  <!-- Mech_Diabolus (Doomsday Monolith) - Very dark with green glow (boss) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Warqueen (Canoptek Tomb Stalker) - Dark bronze-green (tunnel hunter) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Apocriton (Overlord) - Regal gold-bronze (commander) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Apocriton"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Termite_Breach (Canoptek Spyder) - Dark green metallic (support) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Termite_Breach"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Militor (Canoptek Spyder) - Multi-legged canoptek construct -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Militor"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Centurion (Necron Monolith/Wraith) - Dark metallic green -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Centurion"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Cyclops (Doomstalker) - Dark metallic green (Odyssey DLC) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Tesseron (Gauss Destroyer) - Dark metallic green (Biotech DLC) -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Tesseron"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- Mech_Legionary (Legionary) - Dark metallic green -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[1]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="Mech_Legionary"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <!-- VGE Astropede/Hunter (Vanilla Gravship Expanded) -->
-  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[@MayRequire="Ludeon.Rimworld.Biotech"]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
-  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationAdd">
-    <xpath>Defs/PawnKindDef[defName="VGE_Astropede"]/lifeStages/li[2]/bodyGraphicData</xpath>
-    <value>
-      <color>(140, 220, 180)</color>
-    </value>
-  </Operation>
-
+  <!-- VGE_Hunter has no 40k replacement texture, so its tint always applies. -->
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationAdd">
     <xpath>Defs/PawnKindDef[defName="VGE_Hunter"]/lifeStages/li[@MayRequire="Ludeon.Rimworld.Biotech"]/bodyGraphicData</xpath>
     <value>

@@ -96,7 +96,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_CentipedeBlaster"]/label</xpath>
     <value>
-      <label>necron immortal</label>
+      <label>necron gauss immortal</label>
     </value>
   </Operation>
 
@@ -110,7 +110,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/PawnKindDef[defName="Mech_CentipedeBlaster"]/label</xpath>
     <value>
-      <label>necron immortal</label>
+      <label>necron gauss immortal</label>
     </value>
   </Operation>
 
@@ -119,7 +119,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_CentipedeGunner"]/label</xpath>
     <value>
-      <label>necron immortal</label>
+      <label>necron tesla immortal</label>
     </value>
   </Operation>
 
@@ -133,7 +133,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/PawnKindDef[defName="Mech_CentipedeGunner"]/label</xpath>
     <value>
-      <label>necron immortal</label>
+      <label>necron tesla immortal</label>
     </value>
   </Operation>
 
@@ -322,68 +322,68 @@
   </Operation>
 
 
-  <!-- Warqueen -> Necron Overlord (command variant) -->
+  <!-- Warqueen -> Necron Phaeron (distinct from Apocriton's "necron overlord") -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_Warqueen"]/label</xpath>
     <value>
-      <label>necron overlord</label>
+      <label>necron phaeron</label>
     </value>
   </Operation>
 
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_Warqueen"]/description</xpath>
     <value>
-      <description>A powerful necron overlord equipped with a command barge and canoptek construct production facilities. This ancient lord has ruled for millions of years, its consciousness housed in a body of living metal that has survived countless wars. The overlord can manufacture and deploy canoptek scarabs directly into battle, ensuring a constant stream of reinforcements. Its presence on the battlefield radiates cold, calculated hatred, and its command protocols ensure the entire army moves as a single, unstoppable entity. Even more than other overlords, this one embodies the necron's mastery over death itself, manufacturing new warriors as fast as enemies can destroy them.</description>
+      <description>A necron phaeron, sovereign above overlords, equipped with a command barge and canoptek construct production facilities. This ancient ruler has reigned for millions of years, its consciousness housed in a body of living metal that has survived countless wars. The phaeron can manufacture and deploy canoptek scarabs directly into battle, ensuring a constant stream of reinforcements. Its presence on the battlefield radiates cold, calculated hatred, and its command protocols ensure the entire army moves as a single, unstoppable entity. More than any overlord beneath it, the phaeron embodies the necron's mastery over death itself, manufacturing new warriors as fast as enemies can destroy them.</description>
     </value>
   </Operation>
 
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/PawnKindDef[defName="Mech_Warqueen"]/label</xpath>
     <value>
-      <label>necron overlord</label>
+      <label>necron phaeron</label>
     </value>
   </Operation>
 
 
-  <!-- Diabolus -> Lokhust Heavy Destroyer (siege variant) -->
+  <!-- Diabolus -> Necron Lokhust Lord (distinct from CentipedeBurner's "lokhust heavy destroyer") -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_Diabolus"]/label</xpath>
     <value>
-      <label>lokhust heavy destroyer</label>
+      <label>necron lokhust lord</label>
     </value>
   </Operation>
 
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="Mech_Diabolus"]/description</xpath>
     <value>
-      <description>A massive lokhust heavy destroyer equipped with an enmitic exterminator siege cannon. This heavily-modified destroyer has rejected its mortal form entirely, transferring its consciousness into a hovering chassis that drifts above the battlefield like a metallic specter of death. Its siege weapon can level entire fortifications, turning stone and metal to dust in devastating salvos. The destroyer's hate-filled consciousness drives it to seek out the largest concentrations of enemies, and it fires with the cold precision of a being who has dedicated millions of years to perfecting the art of annihilation.</description>
+      <description>A massive lokhust lord equipped with an enmitic exterminator siege cannon. This noble among destroyers has rejected its mortal form entirely, transferring its consciousness into a hovering chassis that drifts above the battlefield like a metallic specter of death. Its siege weapon can level entire fortifications, turning stone and metal to dust in devastating salvos. The lokhust lord's hate-filled consciousness drives it to seek out the largest concentrations of enemies, and it fires with the cold precision of a being who has dedicated millions of years to perfecting the art of annihilation.</description>
     </value>
   </Operation>
 
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/PawnKindDef[defName="Mech_Diabolus"]/label</xpath>
     <value>
-      <label>lokhust heavy destroyer</label>
+      <label>necron lokhust lord</label>
     </value>
   </Operation>
 
 
   <!-- Cyclops -> Triarch Praetorian -->
-  <Operation Class="PatchOperationReplace">
+  <Operation Class="PatchOperationReplace" MayRequire="Ludeon.RimWorld.Odyssey">
     <xpath>Defs/ThingDef[defName="Mech_Cyclops"]/label</xpath>
     <value>
       <label>triarch praetorian</label>
     </value>
   </Operation>
 
-  <Operation Class="PatchOperationReplace">
+  <Operation Class="PatchOperationReplace" MayRequire="Ludeon.RimWorld.Odyssey">
     <xpath>Defs/ThingDef[defName="Mech_Cyclops"]/description</xpath>
     <value>
       <description>An elite triarch praetorian, one of the personal guard of the Silent King himself. These ancient warriors serve as judges and enforcers of the triarch's will, ensuring all dynasties follow the ancient codes. Armed with rod of covenant weapons that fire devastating energy blasts, praetorians can hover above the battlefield, unleashing volleys that can penetrate even the strongest shields. Their unique design allows them to operate independently of dynastic command protocols, and they strike with the authority of beings who answer only to the highest power in the necron empire.</description>
     </value>
   </Operation>
 
-  <Operation Class="PatchOperationReplace">
+  <Operation Class="PatchOperationReplace" MayRequire="Ludeon.RimWorld.Odyssey">
     <xpath>Defs/PawnKindDef[defName="Mech_Cyclops"]/label</xpath>
     <value>
       <label>triarch praetorian</label>
@@ -436,7 +436,7 @@
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/RecipeDef[defName="VGE_AstropedeRecipe"]/recipeUsers</xpath>
     <value>
-      <recipeUsers Inherit="False"></recipeUsers>
+      <recipeUsers Inherit="False"/>
     </value>
   </Operation>
 
@@ -479,7 +479,7 @@
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/recipeUsers</xpath>
     <value>
-      <recipeUsers Inherit="False"></recipeUsers>
+      <recipeUsers Inherit="False"/>
     </value>
   </Operation>
 

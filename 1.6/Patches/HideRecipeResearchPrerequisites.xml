@@ -58,17 +58,9 @@
     </match>
   </Operation>
   
-  <!-- Heavy mech recipes -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>Defs/RecipeDef[defName="Tunneler"]</xpath>
-    <match Class="PatchOperationAdd">
-      <xpath>Defs/RecipeDef[defName="Tunneler"]</xpath>
-      <value>
-        <researchPrerequisite Inherit="False"></researchPrerequisite>
-      </value>
-    </match>
-  </Operation>
-  
+  <!-- Tunneler deliberately NOT touched: it is a craftable servitor
+       (see ServitorPawns.xml/ServitorBills.xml) and keeps its vanilla research gate. -->
+
   <!-- Centipede recipes (inherit HighMechtech from CentipedeMechanoidRecipe) -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/RecipeDef[defName="CentipedeGunner"]</xpath>
