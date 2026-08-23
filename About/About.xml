@@ -6,12 +6,12 @@
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
-  <modVersion>1.0.0</modVersion>
-  <description>Replaces Mechanoids with Necron equivalents: mechanoid factions, events, pawn names, mechanitor terminology, and Necron color tints. Text, names, and colors only - no gameplay, stats, or balance changes.
+  <modVersion>1.1.0</modVersion>
+  <description>Replaces Mechanoids with Necron equivalents: mechanoid factions, events, pawn names, mechanitor terminology, and Necron color tints. Optional custom storyteller events (exposed tomb salvage) can be disabled in Mod Options when XML Extensions is installed; they stay on if XML Extensions is absent.
 
 RECOMMENDED: play vanilla first. This reskin is designed for players who already know RimWorld's mechanoids (and the Biotech DLC mechanitor content) well. The original writing and design it replaces are excellent - full credit to Ludeon Studios.
 
-Because the Necrons are an ancient race and not something a colony could build, combat mechanoids can no longer be gestated by players - worker mechs are reframed as Mechanicus servitors and stay fully craftable. Part of the Inkpack 40K series; load after Inkpack 40K. Optional: with XML Extensions installed, Mod Options toggles let you disable the recolors or restore vanilla mech gestation.
+Because the Necrons are an ancient race and not something a colony could build, combat mechanoids can no longer be gestated by players - worker mechs are reframed as Mechanicus servitors and stay fully craftable. Part of the Inkpack 40K series; load after Inkpack 40K. Optional: with XML Extensions installed, Mod Options toggles let you disable the recolors, disable custom events, or restore vanilla mech gestation.
 
 DISCLOSURE: the text conversions in this mod were AI-generated and human-reviewed. This is an unofficial fan work; Warhammer 40,000 is the property of Games Workshop.</description>
   <loadAfter>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Optional custom events. Default on. Named so it sorts after NecronEvents.xml
+       (vanilla letter patches) and does not collide with that file. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>XML Extensions</li>
+    </mods>
+    <match Class="XmlExtensions.OptionalPatch">
+      <modId>inkpack.NecronMechanoids</modId>
+      <key>inkpack-necron-custom-events</key>
+      <defaultValue>true</defaultValue>
+      <caseFalse>
+        <Operation Class="PatchOperationReplace">
+          <xpath>Defs/IncidentDef[defName="Inkpack_ExposedTombSalvage"]/baseChance</xpath>
+          <value>
+            <baseChance>0</baseChance>
+          </value>
+        </Operation>
+      </caseFalse>
+    </match>
+  </Operation>
+</Patch>
