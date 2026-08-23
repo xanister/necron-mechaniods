@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!-- Map-local salvage only. A world ItemStash site with mechanoid guards
+       would add a cluster-scale threat; v1 stays a surface metal drop. -->
   <QuestScriptDef>
     <defName>Inkpack_ExposedTombSalvageQuest</defName>
     <autoAccept>true</autoAccept>
@@ -19,7 +21,23 @@
         <li Class="QuestNode_GetMap">
           <canBeSpace>true</canBeSpace>
         </li>
-        <li Class="QuestNode_GiveRewards">
+        <li Class="QuestNode_GenerateThing">
+          <def>Steel</def>
+          <stackCount>50</stackCount>
+          <addToList>loot</addToList>
+        </li>
+        <li Class="QuestNode_GenerateThing">
+          <def>Plasteel</def>
+          <stackCount>20</stackCount>
+          <addToList>loot</addToList>
+        </li>
+        <li Class="QuestNode_GenerateThing">
+          <def>ComponentIndustrial</def>
+          <stackCount>4</stackCount>
+          <addToList>loot</addToList>
+        </li>
+        <li Class="QuestNode_DropPods">
+          <things>$loot</things>
           <customLetterLabel>Exposed tomb salvage</customLetterLabel>
           <customLetterText>A seam of the local tomb has sloughed open. Whatever still sleeps below has not stirred. The salvage on the surface is just metal - haul it before the next awakening claims it.</customLetterText>
         </li>
