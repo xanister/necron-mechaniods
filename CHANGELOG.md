@@ -1,5 +1,10 @@
 # Changelog - Inkpack 40K - Necrons (Mechanoids)
 
+## Unreleased
+- Expanded dynasty / tomb-world / lord name banks and fixed the
+  faction namer to use `r_name` (the old `factionName` root never
+  resolved, so generated names could fail or repeat).
+
 ## 1.0.0 (first Workshop release)
 - Mechanoids converted to Necrons: pawns, factions, events, quests,
   mechanitor terminology, and flavor text.

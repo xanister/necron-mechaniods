@@ -1,30 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-  <!-- RulePack for mechanoid/Necron faction names -->
   <RulePackDef>
     <defName>FactionName_Mechanoids_Necron</defName>
     <rulePack>
       <rulesStrings>
-        <!-- Top-level pattern for faction names -->
-        <li>factionName->the [necronDynasty] dynasty</li>
-        <li>factionName->the Tomb World of [necronWorld]</li>
-        <li>factionName->the legions of [necronLord]</li>
-        <li>factionName->the [necronWorld] tomb legions</li>
-
-        <!-- Sub-rules for components -->
+        <li>r_name(p=3)->the [necronDynasty] dynasty</li>
+        <li>r_name(p=2)->the Tomb World of [necronWorld]</li>
+        <li>r_name(p=2)->the [necronWorld] tomb legions</li>
+        <li>r_name->the legions of [necronLord]</li>
+        <li>r_name->[necronLord]'s awakened host</li>
         <li>necronDynasty->Nephrekh</li>
         <li>necronDynasty->Sautekh</li>
         <li>necronDynasty->Mephrit</li>
         <li>necronDynasty->Novokh</li>
         <li>necronDynasty->Nihilakh</li>
-
+        <li>necronDynasty->Ogdobekh</li>
+        <li>necronDynasty->Charnovokh</li>
+        <li>necronDynasty->Thokt</li>
+        <li>necronDynasty->Oszak</li>
+        <li>necronDynasty->Sarnekh</li>
+        <li>necronDynasty->Atun</li>
+        <li>necronDynasty->Maynarkh</li>
+        <li>necronDynasty->Khansu</li>
+        <li>necronDynasty->Nekthyst</li>
+        <li>necronDynasty->Oroskh</li>
+        <li>necronDynasty->Sekemtar</li>
+        <li>necronDynasty->Suhbekhar</li>
+        <li>necronDynasty->Agdagath</li>
+        <li>necronDynasty->Arrynmaraz</li>
+        <li>necronDynasty->Kardenath</li>
+        <li>necronDynasty->Oruscar</li>
+        <li>necronDynasty->Dyvanakh</li>
+        <li>necronDynasty->Horth</li>
+        <li>necronDynasty->Ithakas</li>
+        <li>necronDynasty->Karakht</li>
+        <li>necronDynasty->Khansu</li>
+        <li>necronDynasty->Khenetai</li>
+        <li>necronDynasty->Temeryn</li>
+        <li>necronDynasty->Vohldak</li>
+        <li>necronDynasty->Xonthar</li>
+        <li>necronDynasty->Zhanet</li>
+        <li>necronDynasty->Akhenakh</li>
+        <li>necronDynasty->Khepra</li>
+        <li>necronDynasty->Thanatos</li>
+        <li>necronDynasty->Gidrim</li>
+        <li>necronDynasty->Mandragora</li>
+        <li>necronDynasty->Gheden</li>
+        <li>necronDynasty->Trakonn</li>
+        <li>necronDynasty->Davatas</li>
         <li>necronWorld->Akhenakh</li>
         <li>necronWorld->Thanatos</li>
         <li>necronWorld->Khepra</li>
         <li>necronWorld->Urdak</li>
+        <li>necronWorld->Mandragora</li>
+        <li>necronWorld->Gidrim</li>
+        <li>necronWorld->Gheden</li>
+        <li>necronWorld->Trakonn</li>
+        <li>necronWorld->Davatas</li>
+        <li>necronWorld->Moebius</li>
+        <li>necronWorld->Solemnace</li>
+        <li>necronWorld->Carnac</li>
+        <li>necronWorld->Borsis</li>
+        <li>necronWorld->Sarkon</li>
+        <li>necronWorld->Antrakh</li>
+        <li>necronWorld->Gidrim</li>
+        <li>necronWorld->Sautekh Prime</li>
+        <li>necronWorld->Mephrit Hold</li>
+        <li>necronWorld->Novokh Arena</li>
+        <li>necronWorld->Nihilakh Vault</li>
+        <li>necronWorld->Ogdobekh Forge</li>
+        <li>necronWorld->Charnovokh Deep</li>
+        <li>necronWorld->Thokt Crown</li>
+        <li>necronWorld->Sarnekh Reach</li>
+        <li>necronWorld->Atun Spire</li>
+        <li>necronWorld->Maynarkh Pit</li>
+        <li>necronWorld->Khansu Gate</li>
+        <li>necronWorld->Nekthyst Tomb</li>
+        <li>necronWorld->Oroskh Hollow</li>
+        <li>necronWorld->Sekemtar</li>
+        <li>necronWorld->Suhbekhar</li>
+        <li>necronWorld->Agdagath</li>
+        <li>necronWorld->Kardenath</li>
+        <li>necronWorld->Oruscar</li>
+        <li>necronWorld->Dyvanakh</li>
+        <li>necronWorld->Ithakas</li>
+        <li>necronWorld->Temeryn</li>
+        <li>necronWorld->Vohldak</li>
+        <li>necronWorld->Xonthar</li>
+        <li>necronWorld->Zhanet</li>
+        <li>necronWorld->Khepra Secundus</li>
+        <li>necronWorld->Thanatos Minor</li>
+        <li>necronWorld->Akhenakh Prime</li>
+        <li>necronWorld->Urdak Deep</li>
+        <li>necronWorld->Moebius Vault</li>
+        <li>necronWorld->Solemnace Gallery</li>
+        <li>necronLord->Imotekh</li>
+        <li>necronLord->Anrakyr</li>
+        <li>necronLord->Trazyn</li>
+        <li>necronLord->Orikan</li>
+        <li>necronLord->Szarekh</li>
+        <li>necronLord->Zahndrekh</li>
+        <li>necronLord->Obyron</li>
+        <li>necronLord->Nemesor</li>
+        <li>necronLord->Phaeron</li>
+        <li>necronLord->Overlord</li>
+        <li>necronLord->Destroyerlord</li>
+        <li>necronLord->Skorpekh</li>
+        <li>necronLord->Lokhust</li>
+        <li>necronLord->Lychguard</li>
+        <li>necronLord->Triarch</li>
+        <li>necronLord->Praetorian</li>
+        <li>necronLord->Cryptek</li>
+        <li>necronLord->Plasmancer</li>
+        <li>necronLord->Chronomancer</li>
+        <li>necronLord->Psychomancer</li>
+        <li>necronLord->Technomancer</li>
+        <li>necronLord->Akhenakh</li>
+        <li>necronLord->Khepra</li>
+        <li>necronLord->Thanatos</li>
+        <li>necronLord->Urdak</li>
+        <li>necronLord->Mandragora</li>
+        <li>necronLord->Sautekh</li>
+        <li>necronLord->Mephrit</li>
+        <li>necronLord->Novokh</li>
+        <li>necronLord->Nihilakh</li>
+        <li>necronLord->Ogdobekh</li>
+        <li>necronLord->Charnovokh</li>
+        <li>necronLord->Thokt</li>
+        <li>necronLord->Sarnekh</li>
+        <li>necronLord->Atun</li>
+        <li>necronLord->Maynarkh</li>
+        <li>necronLord->Khansu</li>
+        <li>necronLord->Nekthyst</li>
+        <li>necronLord->Oroskh</li>
+        <li>necronLord->Sekemtar</li>
+        <li>necronLord->Suhbekhar</li>
+        <li>necronLord->the Stormlord</li>
+        <li>necronLord->the Traveller</li>
+        <li>necronLord->Infinite</li>
+        <li>necronLord->the Diviner</li>
+        <li>necronLord->Silent King</li>
+        <li>necronLord->the Eternal</li>
+        <li>necronLord->Vargard</li>
+        <li>necronLord->Nemesor</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
-
 </Defs>
