@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Necron overlay for Vanilla Gravship Expanded mechanoid platform content.
+       inkpack16's VGE layer re-themes this text faction-neutrally ("mechanoid
+       orbital platform"); this file, loading after it, applies the Necron
+       naming that matches the rest of this mod. -->
+
+  <!-- VGE_MechanoidGravEngine (Necron inertialess drive) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidGravEngine"]/label</xpath>
+    <value>
+      <label>Necron inertialess drive</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidGravEngine"]/description</xpath>
+    <value>
+      <description>The cold, artificial heart of a Necron orbital platform. It is grown and shaped by the platform's core-mind, optimized for ruthless efficiency and unending operation. It generates immense lift and stabilization fields that hold the structure in orbit and let it maneuver without mercy or waste. Incompatible with human voidship systems, but destroying it can yield a plasma core - a rare prize for any who dare to challenge a tomb force in the void.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_LargeMechanoidThruster (large Necron thruster) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_LargeMechanoidThruster"]/label</xpath>
+    <value>
+      <label>large Necron thruster</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_LargeMechanoidThruster"]/description</xpath>
+    <value>
+      <description>A massive thruster node grown by the Necron core to propel its orbital platform. Its geometry is brutally efficient, lined with vacstone plating that shrugs off heat and stress. While unusable for human voidships, destroying one may yield a small supply of precious vacstone blocks.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MechanoidResourceProcessor (Necron resource processor) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidResourceProcessor"]/label</xpath>
+    <value>
+      <label>Necron resource processor</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidResourceProcessor"]/description</xpath>
+    <value>
+      <description>A machine-built structure that sustains Necron platforms by breaking down cosmic debris and wreckage into usable resources. It operates at regular intervals, steadily producing metals and fuels needed to keep their orbiting strongholds supplied.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MechanoidPodLauncher (Necron pod launcher) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidPodLauncher"]/label</xpath>
+    <value>
+      <label>Necron pod launcher</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidPodLauncher"]/description</xpath>
+    <value>
+      <description>A mechanized launch bay that periodically fires drop pods packed with Necrons. These pods strike distant targets or nearby ships, allowing the platform to project its forces far beyond its hull.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MechanoidTempShield (Necron temp shield) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidTempShield"]/label</xpath>
+    <value>
+      <label>Necron temp shield</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidTempShield"]/description</xpath>
+    <value>
+      <description>A compact defense unit that projects a localized shield around itself. The barrier activates only for a short time before collapsing, after which the device must cool down before it can deploy again. Necron technology.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MechanoidAstrofuelNode (phase node) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MechanoidAstrofuelNode"]/description</xpath>
+    <value>
+      <description>A compact phase-reactant reservoir integrated into Necron platforms. When breached, it destabilizes violently and can detonate without warning.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MassDriver (platform artillery) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MassDriver"]/description</xpath>
+    <value>
+      <description>A triple-barrel electromagnetic artillery system built into Necron defense platforms. It fires dense slugs at incredible velocities, tearing through both armored voidships in orbit and ground targets with equal ease. The weapon is fully autonomous, operated by a machine brain that requires no crew. Commonly seen on Necron orbital bombardment platforms.</description>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_Gun_MassDriver"]/description</xpath>
+    <value>
+      <description>A triple-barrel electromagnetic artillery system. Necron weapon technology.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_HeavyChargeAnnihilator (platform suppression weapon) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_HeavyChargeAnnihilator"]/description</xpath>
+    <value>
+      <description>A heavy pulse-charged weapon, designed for sustained suppressive fire in defense of Necron orbital platforms. Its upgraded capacitors and cooling systems allow it to unleash longer, more devastating bursts than standard charge blasters, saturating entire areas with surprisingly accurate shots.</description>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_Gun_HeavyChargeAnnihilator"]/description</xpath>
+    <value>
+      <description>A heavy pulse-charged weapon for Necron platform defense.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MassLance (particle caster) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_MassLance"]/description</xpath>
+    <value>
+      <description>A Necron particle caster, a portable weapon that fires streams of superheated particle energy. Its living metal construction and advanced targeting systems make it a feared sight in zero-gravity combat, capable of devastating shipboard assaults and station breaches.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_RocketswarmPod -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="VGE_RocketswarmPod"]/description</xpath>
+    <value>
+      <description>A Necron-mounted, minified, twin-linked rocketswarm launcher. It is very effective against large groups of weaker combatants, but less effective against small numbers of armored targets.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_MechanoidSubstructure (Necron substructure) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="VGE_MechanoidSubstructure"]/label</xpath>
+    <value>
+      <label>Necron substructure</label>
+    </value>
+  </Operation>
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/TerrainDef[defName="VGE_MechanoidSubstructure"]/description</xpath>
+    <value>
+      <description>A Necron-made lattice of living metal forming the deck of an orbital platform. Only things on top of this substructure can be lifted by the plasma drive's levitation field.</description>
+    </value>
+  </Operation>
+
+  <!-- VGE_ScenPart_SpawnMechDestroyers (Necron destroyers) -->
+  <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
+    <xpath>Defs/ScenPartDef[defName="VGE_ScenPart_SpawnMechDestroyers"]/label</xpath>
+    <value>
+      <label>Necron destroyers</label>
+    </value>
+  </Operation>
+
+  <!-- MechanoidSignal quest (Odyssey): swarm pursuing the runaway voidjumper -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>vanillaexpanded.gravship</li>
+    </mods>
+    <match Class="PatchOperationFindMod">
+      <mods>
+        <li>Ludeon.RimWorld.Odyssey</li>
+      </mods>
+      <!-- Conditional: the neutral text only exists when inkpack16's VGE layer
+           ran first; skip silently otherwise. -->
+      <match Class="PatchOperationConditional">
+        <xpath>Defs/QuestScriptDef[defName="MechanoidSignal"]/questDescriptionRules/rulesStrings/li[contains(., "mechanoid swarm")]</xpath>
+        <match Class="PatchOperationReplace">
+          <xpath>Defs/QuestScriptDef[defName="MechanoidSignal"]/questDescriptionRules/rulesStrings/li[contains(., "mechanoid swarm")]</xpath>
+          <value>
+            <li>questDescription-&gt; You've been contacted by the Trading Guild with an urgent offer. One of their voidships carrying classified and dangerous cargo has gone rogue. The crew is presumed dead, and the ship is now on a collision course with one of their orbital platforms. It is also closely followed by a Necron swarm.\n\nTo avoid further catastrophe, they propose to redirect the ship to crash near your location. In return, they grant you the salvage rights. The vessel will be heavily damaged, but its voidship jump drive core should remain intact.\n\nBe warned: as soon as it crashes, the pursuing Necrons will descend on your position.\n\nVoidships are rare and powerful vessels, built to traverse planetary surfaces and breach low orbit without rockets. Owning even a damaged one could change the course of your colony's future.</li>
+          </value>
+        </match>
+      </match>
+    </match>
+  </Operation>
+
+</Patch>
