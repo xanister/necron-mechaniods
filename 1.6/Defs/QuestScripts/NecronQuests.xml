@@ -37,7 +37,7 @@
           <addToList>loot</addToList>
         </li>
         <li Class="QuestNode_DropPods">
-          <things>$loot</things>
+          <contents>$loot</contents>
           <customLetterLabel>Exposed tomb salvage</customLetterLabel>
           <customLetterText>A seam of the local tomb has sloughed open. Whatever still sleeps below has not stirred. The salvage on the surface is just metal - haul it before the next awakening claims it.</customLetterText>
         </li>
