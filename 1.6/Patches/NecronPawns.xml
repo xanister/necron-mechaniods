@@ -440,39 +440,40 @@
     </value>
   </Operation>
 
-  <!-- VGE_Hunter -> Hunter (void-mech variant) -->
+  <!-- VGE_Hunter (canoptek wraith): fast phase-hunting canoptek construct.
+       Was "hunter" - bland and outside the necron/canoptek naming pattern. -->
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="VGE_Hunter"]/label</xpath>
     <value>
-      <label>hunter</label>
+      <label>canoptek wraith</label>
     </value>
   </Operation>
 
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="VGE_Hunter"]/description</xpath>
     <value>
-      <description>A fast Necron void-combat construct that uses gravitic stabilizers to drift through space, closing distance before unleashing precise volleys from its twin-linked javelin launcher.</description>
+      <description>A fast canoptek construct built for hunting in hard vacuum. Gravitic stabilizers let the wraith drift through space with eerie grace, closing distance before unleashing precise volleys from its twin-linked launcher.</description>
     </value>
   </Operation>
 
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/PawnKindDef[defName="VGE_Hunter"]/label</xpath>
     <value>
-      <label>hunter</label>
+      <label>canoptek wraith</label>
     </value>
   </Operation>
 
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/label</xpath>
     <value>
-      <label>construct hunter</label>
+      <label>construct canoptek wraith</label>
     </value>
   </Operation>
 
   <Operation MayRequire="vanillaexpanded.gravship" Class="PatchOperationReplace">
     <xpath>Defs/RecipeDef[defName="VGE_HunterRecipe"]/description</xpath>
     <value>
-      <description>Construct a hunter void-combat Necron. Their gravitic stabilizers let them maneuver effortlessly before striking with short-range missile salvos.</description>
+      <description>Construct a canoptek wraith, a fast void-hunting construct. Their gravitic stabilizers let them maneuver effortlessly before striking with short-range missile salvos.</description>
     </value>
   </Operation>
 

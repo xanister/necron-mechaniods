@@ -28,7 +28,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="StandardRecharger"]/description</xpath>
     <value>
-      <description>A massive recharging bay designed for larger mechanical constructs and heavy servo units. This sanctified station channels vast amounts of power through reinforced conduits, its machine-spirit resonating with deeper binharic frequencies as it restores the energy reserves of medium and heavy mechanoids. The station accumulates significant toxic waste during the recharging rites, which must be ritually purged by servitors to prevent contamination of the sacred machinery.</description>
+      <description>A massive recharging bay designed for larger mechanical constructs and heavy servo units. This sanctified station channels vast amounts of power through reinforced conduits, its machine-spirit resonating with deeper binharic frequencies as it restores the energy reserves of medium and heavy constructs. The station accumulates significant toxic waste during the recharging rites, which must be ritually purged by servitors to prevent contamination of the sacred machinery.</description>
     </value>
   </Operation>
 </Patch>
