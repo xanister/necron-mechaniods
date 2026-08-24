@@ -1,6 +1,8 @@
 # Changelog - Inkpack 40K - Necrons (Mechanoids)
 
 ## Unreleased
+- Optional custom event (exposed tomb salvage drop) with an XML
+  Extensions disable checkbox (default on). No extra clusters.
 - Expanded dynasty / tomb-world / lord name banks and fixed the
   faction namer to use `r_name` (the old `factionName` root never
   resolved, so generated names could fail or repeat).

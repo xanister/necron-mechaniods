@@ -14,6 +14,12 @@
         <tooltip>Tint mechanoids with Necron colors. Disable to keep vanilla mech colors while still using the Necron text conversion. Patches apply at game load, so changing this requires a restart.</tooltip>
       </li>
       <li Class="XmlExtensions.Setting.Checkbox">
+        <label>Enable custom Necron events (restart required)</label>
+        <key>inkpack-necron-custom-events</key>
+        <defaultValue>True</defaultValue>
+        <tooltip>Adds a rare exposed tomb salvage drop on the home map. Does not add extra tomb complexes or Necron raids. Disable to keep only vanilla storyteller incidents. Patches apply at game load, so changing this requires a restart.</tooltip>
+      </li>
+      <li Class="XmlExtensions.Setting.Checkbox">
         <label>Allow gestating Necron combat units (restart required)</label>
         <key>inkpack-necron-gestation</key>
         <defaultValue>False</defaultValue>

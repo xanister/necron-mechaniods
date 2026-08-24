@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Optional custom Necron events. Default on. XML Extensions checkbox
+       inkpack-necron-custom-events zeros baseChance when off.
+       Map-local salvage only: no extra clusters, no Necron joiners. -->
+
+  <IncidentDef>
+    <defName>Inkpack_ExposedTombSalvage</defName>
+    <label>exposed tomb salvage</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>IncidentWorker_GiveQuest</workerClass>
+    <questScriptDef>Inkpack_ExposedTombSalvageQuest</questScriptDef>
+    <baseChance>0.20</baseChance>
+    <minRefireDays>25</minRefireDays>
+    <earliestDay>12</earliestDay>
+  </IncidentDef>
+</Defs>
