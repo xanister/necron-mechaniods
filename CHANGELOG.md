@@ -4,6 +4,8 @@
 - Expanded dynasty / tomb-world / lord name banks and fixed the
   faction namer to use `r_name` (the old `factionName` root never
   resolved, so generated names could fail or repeat).
+- Servitor / servo-skull designations no longer use Magos or Adept as
+  prefixes (those are titles, not machine names).
 
 ## 1.0.0 (first Workshop release)
 - Mechanoids converted to Necrons: pawns, factions, events, quests,
